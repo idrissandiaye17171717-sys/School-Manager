@@ -10,6 +10,11 @@
 
     <title>{% block title %}Gestion des étudiants{% endblock %}</title>
 
+    <script>
+        if (localStorage.getItem("school-manager-theme") === "dark") {
+            document.documentElement.dataset.theme = "dark";
+        }
+    </script>
     <link rel="stylesheet" href="{% static 'students/style.css' %}">
 </head>
 
@@ -45,6 +50,17 @@
                 {% endif %}
             </nav>
 
+            <button
+                type="button"
+                class="theme-toggle"
+                id="theme-toggle"
+                aria-label="Activer le thème sombre"
+                aria-pressed="false"
+            >
+                <span aria-hidden="true">☾</span>
+                <span class="theme-toggle-label">Mode sombre</span>
+            </button>
+
         </div>
     </header>
 
@@ -71,5 +87,32 @@
         </div>
     </footer>
 
+    <script>
+        const themeToggle = document.getElementById("theme-toggle");
+        const themeLabel = themeToggle.querySelector(".theme-toggle-label");
+        const themeIcon = themeToggle.querySelector("[aria-hidden='true']");
+
+        function setTheme(theme) {
+            const isDark = theme === "dark";
+            document.documentElement.dataset.theme = theme;
+            themeToggle.setAttribute("aria-pressed", String(isDark));
+            themeToggle.setAttribute(
+                "aria-label",
+                isDark ? "Activer le thème clair" : "Activer le thème sombre"
+            );
+            themeLabel.textContent = isDark ? "Mode clair" : "Mode sombre";
+            themeIcon.textContent = isDark ? "☀" : "☾";
+        }
+
+        setTheme(localStorage.getItem("school-manager-theme") || "light");
+        themeToggle.addEventListener("click", function () {
+            const nextTheme =
+                document.documentElement.dataset.theme === "dark"
+                    ? "light"
+                    : "dark";
+            localStorage.setItem("school-manager-theme", nextTheme);
+            setTheme(nextTheme);
+        });
+    </script>
 </body>
 </html>

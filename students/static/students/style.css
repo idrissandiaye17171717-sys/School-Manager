@@ -4,9 +4,35 @@
     --clair: #F8F9FA;
     --bord: #E3E3E3;
     --bleu: #4285F4;
+    --page-bg: #fff;
+    --surface: #fff;
+    --button-bg: #111;
+    --button-text: #fff;
+    --success-bg: #edf7ee;
+    --success-border: #b7d7bb;
+    --success-text: #214d27;
+    --danger: #b42318;
     --r: 24px;
+    color-scheme: light;
     padding-top: env(safe-area-inset-top, 0px);
     padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+:root[data-theme="dark"] {
+    --noir: #f1f5f9;
+    --gris: #cbd5e1;
+    --clair: #1e293b;
+    --bord: #334155;
+    --bleu: #60a5fa;
+    --page-bg: #0f172a;
+    --surface: #172033;
+    --button-bg: #e2e8f0;
+    --button-text: #0f172a;
+    --success-bg: #14251b;
+    --success-border: #3d7050;
+    --success-text: #b7efc3;
+    --danger: #fca5a5;
+    color-scheme: dark;
 }
 
 * {
@@ -17,7 +43,7 @@
 
 body {
     font-family: "Google Sans", "Google Sans Flex", Figtree, system-ui, sans-serif;
-    background: #fff;
+    background: var(--page-bg);
     color: var(--noir);
     line-height: 1.6;
     overflow-x: hidden;
@@ -54,11 +80,12 @@ h1 {
 
 /* En-tête */
 .header {
-    background: #fff;
+    background: var(--surface);
     border-bottom: 1px solid var(--bord);
 }
 
 .header-content {
+    position: relative;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
@@ -78,6 +105,8 @@ h1 {
     width: 48px;
     height: 48px;
     object-fit: contain;
+    border-radius: 50%;
+    background: #fff;
 }
 
 .highlight {
@@ -126,6 +155,33 @@ h1 {
 .menu a:active {
     background: var(--clair);
     color: var(--noir);
+}
+
+.theme-toggle {
+    position: absolute;
+    top: 14px;
+    right: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 14px;
+    border: 1px solid var(--bord);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--noir);
+    font: inherit;
+    cursor: pointer;
+}
+
+.theme-toggle:focus-visible {
+    outline: 3px solid var(--bleu);
+    outline-offset: 3px;
+}
+
+.theme-toggle-label {
+    display: none;
 }
 
 .main-content {
@@ -207,8 +263,8 @@ h1 {
     display: inline-block;
     padding: 5px 14px;
     border-radius: 999px;
-    background: #111;
-    color: #fff;
+    background: var(--button-bg);
+    color: var(--button-text);
     font-size: 12px;
     font-weight: 600;
     letter-spacing: 0.05em;
@@ -216,7 +272,7 @@ h1 {
 
 .table-wrapper {
     overflow-x: auto;
-    background: #fff;
+    background: var(--surface);
 }
 
 table {
@@ -306,8 +362,8 @@ tbody tr:active {
     justify-content: center;
     min-height: 60px;
     border-radius: 999px;
-    background: #111;
-    color: #fff;
+    background: var(--button-bg);
+    color: var(--button-text);
     font-size: 19px;
     font-weight: 500;
 }
@@ -333,8 +389,8 @@ tbody tr:active {
     height: 48px;
     margin-bottom: 24px;
     border-radius: 50%;
-    background: #111;
-    color: #fff;
+    background: var(--button-bg);
+    color: var(--button-text);
     font-weight: 500;
 }
 
@@ -367,10 +423,10 @@ tbody tr:active {
 
 .message {
     padding: 14px 18px;
-    border: 1px solid #b7d7bb;
+    border: 1px solid var(--success-border);
     border-radius: 16px;
-    background: #edf7ee;
-    color: #214d27;
+    background: var(--success-bg);
+    color: var(--success-text);
 }
 
 .form-card {
@@ -381,7 +437,7 @@ tbody tr:active {
     display: grid;
     gap: 20px;
     padding: 24px 20px;
-    background: #fff;
+    background: var(--surface);
 }
 
 .form-field {
@@ -411,7 +467,7 @@ tbody tr:active {
 
 .form-field ul,
 .form-field .errorlist {
-    color: #b42318;
+    color: var(--danger);
     list-style: none;
 }
 
@@ -428,10 +484,10 @@ tbody tr:active {
     justify-content: center;
     min-height: 48px;
     padding: 0 24px;
-    border: 1px solid #b42318;
+    border: 1px solid var(--danger);
     border-radius: 999px;
-    background: #fff;
-    color: #b42318;
+    background: var(--surface);
+    color: var(--danger);
     font: inherit;
     font-weight: 500;
     cursor: pointer;
@@ -439,7 +495,7 @@ tbody tr:active {
 
 .profile-card {
     max-width: 850px;
-    background: #fff;
+    background: var(--surface);
 }
 
 .profile-header {
@@ -460,8 +516,8 @@ tbody tr:active {
 .profile-avatar {
     width: 72px;
     height: 72px;
-    background: #111;
-    color: #fff;
+    background: var(--button-bg);
+    color: var(--button-text);
     font-size: 28px;
 }
 
@@ -510,6 +566,15 @@ tbody tr:active {
 
     .page-heading {
         align-items: flex-end;
+    }
+
+    .theme-toggle {
+        position: static;
+        flex-shrink: 0;
+    }
+
+    .theme-toggle-label {
+        display: inline;
     }
 
     .main-content {
