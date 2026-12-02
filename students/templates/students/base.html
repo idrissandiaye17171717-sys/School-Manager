@@ -15,7 +15,7 @@
             document.documentElement.dataset.theme = "dark";
         }
     </script>
-    <link rel="stylesheet" href="{% static 'students/style.css' %}">
+    <link rel="stylesheet" href="{% static 'students/style.css' %}?v=3">
 </head>
 
 <body>
@@ -57,8 +57,13 @@
                 aria-label="Activer le thème sombre"
                 aria-pressed="false"
             >
-                <span aria-hidden="true">☾</span>
-                <span class="theme-toggle-label">Mode sombre</span>
+                <svg class="theme-icon theme-icon-moon" aria-hidden="true" viewBox="0 0 24 24">
+                    <path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"></path>
+                </svg>
+                <svg class="theme-icon theme-icon-sun" aria-hidden="true" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="4"></circle>
+                    <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path>
+                </svg>
             </button>
 
         </div>
@@ -89,8 +94,6 @@
 
     <script>
         const themeToggle = document.getElementById("theme-toggle");
-        const themeLabel = themeToggle.querySelector(".theme-toggle-label");
-        const themeIcon = themeToggle.querySelector("[aria-hidden='true']");
 
         function setTheme(theme) {
             const isDark = theme === "dark";
@@ -100,8 +103,7 @@
                 "aria-label",
                 isDark ? "Activer le thème clair" : "Activer le thème sombre"
             );
-            themeLabel.textContent = isDark ? "Mode clair" : "Mode sombre";
-            themeIcon.textContent = isDark ? "☀" : "☾";
+            themeToggle.title = isDark ? "Activer le thème clair" : "Activer le thème sombre";
         }
 
         setTheme(localStorage.getItem("school-manager-theme") || "light");
