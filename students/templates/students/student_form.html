@@ -1,0 +1,33 @@
+{% extends "students/base.html" %}
+
+{% block title %}{{ title }} · School manager{% endblock %}
+
+{% block content %}
+<section class="card form-card">
+    <div class="card-heading">
+        <h1>{{ title }}</h1>
+    </div>
+
+    <form method="post" class="crud-form">
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+
+        {% for field in form %}
+        <div class="form-field">
+            {{ field.label_tag }}
+            {{ field }}
+            {{ field.errors }}
+        </div>
+        {% endfor %}
+
+        <div class="form-actions">
+            <button type="submit" class="btn-primary">Enregistrer</button>
+            {% if student %}
+            <a href="{% url 'students:detail' student.id %}" class="back-link">Annuler</a>
+            {% else %}
+            <a href="{% url 'students:list' %}" class="back-link">Annuler</a>
+            {% endif %}
+        </div>
+    </form>
+</section>
+{% endblock %}

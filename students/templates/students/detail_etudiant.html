@@ -61,6 +61,11 @@
 
     </div>
 
+    <div class="profile-actions">
+        <a href="{% url 'students:edit' student.id %}" class="btn-primary">Modifier</a>
+        <a href="{% url 'students:delete' student.id %}" class="btn-danger">Supprimer</a>
+    </div>
+
 </section>
 
 {% endblock %}

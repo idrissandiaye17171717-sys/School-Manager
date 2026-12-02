@@ -1,7 +1,9 @@
 
+from django.contrib import messages
 from django.db.models import Q
-from django.shortcuts import get_object_or_404, render
+from django.shortcuts import get_object_or_404, redirect, render
 
+from .forms import StudentForm
 from .models import Student
 
 
@@ -35,4 +37,57 @@ def students_by_class(request, classe):
         request,
         "students/liste_etudiants.html",
         {"students": students, "query": ""},
+    )
+
+
+def student_create(request):
+    if request.method == "POST":
+        form = StudentForm(request.POST)
+        if form.is_valid():
+            student = form.save()
+            messages.success(
+                request,
+                f"{student.first_name} {student.last_name} a été inscrit.",
+            )
+            return redirect("students:detail", id=student.id)
+    else:
+        form = StudentForm()
+    return render(
+        request,
+        "students/student_form.html",
+        {"form": form, "title": "Inscrire un étudiant"},
+    )
+
+
+def student_edit(request, id):
+    student = get_object_or_404(Student, id=id)
+    if request.method == "POST":
+        form = StudentForm(request.POST, instance=student)
+        if form.is_valid():
+            student = form.save()
+            messages.success(
+                request,
+                f"La fiche de {student.first_name} {student.last_name} a été modifiée.",
+            )
+            return redirect("students:detail", id=student.id)
+    else:
+        form = StudentForm(instance=student)
+    return render(
+        request,
+        "students/student_form.html",
+        {"form": form, "title": "Modifier un étudiant", "student": student},
+    )
+
+
+def student_delete(request, id):
+    student = get_object_or_404(Student, id=id)
+    if request.method == "POST":
+        name = f"{student.first_name} {student.last_name}"
+        student.delete()
+        messages.success(request, f"{name} a été supprimé.")
+        return redirect("students:list")
+    return render(
+        request,
+        "students/student_confirm_delete.html",
+        {"student": student},
     )

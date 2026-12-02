@@ -39,6 +39,13 @@
     </header>
 
     <main class="container main-content">
+        {% if messages %}
+        <div class="messages" role="status">
+            {% for message in messages %}
+            <div class="message {{ message.tags }}">{{ message }}</div>
+            {% endfor %}
+        </div>
+        {% endif %}
 
         {% block content %}
         {% endblock %}

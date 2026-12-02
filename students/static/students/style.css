@@ -340,6 +340,84 @@ tbody tr:active {
     font-weight: 500;
 }
 
+.messages {
+    display: grid;
+    gap: 10px;
+    margin-bottom: 24px;
+}
+
+.message {
+    padding: 14px 18px;
+    border: 1px solid #b7d7bb;
+    border-radius: 16px;
+    background: #edf7ee;
+    color: #214d27;
+}
+
+.form-card {
+    max-width: 760px;
+}
+
+.crud-form {
+    display: grid;
+    gap: 20px;
+    padding: 24px 20px;
+    background: #fff;
+}
+
+.form-field {
+    display: grid;
+    gap: 8px;
+}
+
+.form-field label {
+    font-weight: 500;
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+    width: 100%;
+    min-height: 48px;
+    padding: 10px 12px;
+    border: 1px solid var(--bord);
+    border-radius: 12px;
+    font: inherit;
+}
+
+.form-field input[type="checkbox"] {
+    width: 20px;
+    min-height: 20px;
+}
+
+.form-field ul,
+.form-field .errorlist {
+    color: #b42318;
+    list-style: none;
+}
+
+.form-actions,
+.profile-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.btn-danger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 0 24px;
+    border: 1px solid #b42318;
+    border-radius: 999px;
+    background: #fff;
+    color: #b42318;
+    font: inherit;
+    font-weight: 500;
+    cursor: pointer;
+}
+
 .profile-card {
     max-width: 850px;
     background: #fff;
