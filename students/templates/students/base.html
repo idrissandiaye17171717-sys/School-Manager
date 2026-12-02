@@ -33,6 +33,16 @@
                 <a href="{% url 'pages:about' %}">À propos</a>
 
                 <a href="{% url 'teachers:list' %}">Enseignants</a>
+
+                {% if user.is_authenticated %}
+                    <span class="menu-user">Bonjour {{ user.username }}</span>
+                    <form method="post" action="{% url 'accounts:logout' %}" class="logout-form">
+                        {% csrf_token %}
+                        <button type="submit" class="menu-link">Se déconnecter</button>
+                    </form>
+                {% else %}
+                    <a href="{% url 'accounts:login' %}">Se connecter</a>
+                {% endif %}
             </nav>
 
         </div>

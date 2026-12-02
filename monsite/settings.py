@@ -43,6 +43,7 @@ INSTALLED_APPS = [
     'pages',
     'students',
     'teachers',
+    'accounts',
 ]
 
 
@@ -128,6 +129,8 @@ TIME_ZONE = 'Africa/Dakar'
 
 USE_I18N = True
 USE_TZ = True
+
+LOGIN_URL = 'accounts:login'
 
 
 # Fichiers statiques : CSS, JavaScript, images

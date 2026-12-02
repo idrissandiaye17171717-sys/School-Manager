@@ -12,3 +12,11 @@ class TeacherForm(forms.ModelForm):
             "email",
             "subject",
         ]
+
+    def clean_email(self):
+        email = self.cleaned_data["email"].strip().lower()
+        if not email.endswith("@isepat.edu.sn"):
+            raise forms.ValidationError(
+                "L'adresse email doit appartenir au domaine @isepat.edu.sn."
+            )
+        return email

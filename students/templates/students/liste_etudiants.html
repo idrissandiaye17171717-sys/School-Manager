@@ -10,7 +10,9 @@
         <span class="eyebrow">ESPACE SCOLAIRE</span>
         <h1>Liste des étudiants</h1>
         <p>Consulte les informations des étudiants inscrits.</p>
+        {% if perms.students.add_student %}
         <a href="{% url 'students:create' %}" class="btn-primary">+ Inscrire un étudiant</a>
+        {% endif %}
     </div>
 
     <div class="student-count">

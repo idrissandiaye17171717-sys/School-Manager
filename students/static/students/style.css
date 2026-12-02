@@ -90,6 +90,29 @@ h1 {
     gap: 4px;
 }
 
+.menu-user {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 16px;
+    color: var(--gris);
+}
+
+.logout-form {
+    display: inline-flex;
+}
+
+.menu-link {
+    min-height: 44px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--gris);
+    font: inherit;
+    cursor: pointer;
+}
+
 .menu a {
     display: inline-flex;
     align-items: center;

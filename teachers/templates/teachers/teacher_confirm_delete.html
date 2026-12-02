@@ -1,0 +1,19 @@
+{% extends "students/base.html" %}
+
+{% block title %}Supprimer {{ teacher }}{% endblock %}
+
+{% block content %}
+<section class="card form-card">
+    <div class="card-heading">
+        <h1>Supprimer {{ teacher }} ?</h1>
+    </div>
+
+    <form method="post" class="crud-form">
+        {% csrf_token %}
+        <div class="form-actions">
+            <button type="submit" class="btn-danger">Confirmer</button>
+            <a href="{% url 'teachers:list' %}" class="back-link">Annuler</a>
+        </div>
+    </form>
+</section>
+{% endblock %}

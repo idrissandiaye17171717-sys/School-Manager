@@ -1,0 +1,24 @@
+{% extends "students/base.html" %}
+
+{% block title %}Connexion · School manager{% endblock %}
+
+{% block content %}
+<section class="card form-card">
+    <div class="card-heading">
+        <h1>Connexion à School manager</h1>
+    </div>
+
+    <form method="post" class="crud-form">
+        {% csrf_token %}
+        <div class="form-field">
+            <label for="username">Nom d'utilisateur</label>
+            <input type="text" id="username" name="username" required autofocus>
+        </div>
+        <div class="form-field">
+            <label for="password">Mot de passe</label>
+            <input type="password" id="password" name="password" required>
+        </div>
+        <button type="submit" class="btn-primary">Se connecter</button>
+    </form>
+</section>
+{% endblock %}

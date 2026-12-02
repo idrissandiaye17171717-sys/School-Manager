@@ -7,7 +7,9 @@
     <div>
         <span class="eyebrow">CORPS ENSEIGNANT</span>
         <h1>Liste des enseignants</h1>
+        {% if perms.teachers.add_teacher %}
         <a href="{% url 'teachers:create' %}" class="btn-primary">+ Ajouter un enseignant</a>
+        {% endif %}
     </div>
 </section>
 
@@ -19,6 +21,7 @@
                     <th>Nom</th>
                     <th>Matière</th>
                     <th>Email</th>
+                    <th>Actions</th>
                 </tr>
             </thead>
             <tbody>
@@ -27,10 +30,18 @@
                     <td>{{ teacher.first_name }} {{ teacher.last_name }}</td>
                     <td>{{ teacher.subject }}</td>
                     <td>{{ teacher.email }}</td>
+                    <td>
+                        {% if perms.teachers.change_teacher %}
+                        <a href="{% url 'teachers:update' teacher.id %}" class="btn-details">Modifier</a>
+                        {% endif %}
+                        {% if perms.teachers.delete_teacher %}
+                        <a href="{% url 'teachers:delete' teacher.id %}" class="btn-danger">Supprimer</a>
+                        {% endif %}
+                    </td>
                 </tr>
                 {% empty %}
                 <tr>
-                    <td colspan="3">Aucun enseignant enregistré.</td>
+                    <td colspan="4">Aucun enseignant enregistré.</td>
                 </tr>
                 {% endfor %}
             </tbody>

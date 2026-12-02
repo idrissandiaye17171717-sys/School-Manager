@@ -1,4 +1,5 @@
 from django.test import TestCase
+from django.contrib.auth.models import User
 from django.urls import reverse
 
 from .forms import StudentForm
@@ -7,6 +8,12 @@ from .models import Student
 
 class StudentCrudTests(TestCase):
     def setUp(self):
+        self.user = User.objects.create_superuser(
+            username="testadmin",
+            email="testadmin@isepat.edu.sn",
+            password="TestAdmin2026!",
+        )
+        self.client.force_login(self.user)
         self.student = Student.objects.create(
             first_name="Awa",
             last_name="Diop",
@@ -57,7 +64,7 @@ class StudentCrudTests(TestCase):
 
     def test_edit_student(self):
         response = self.client.post(
-            reverse("students:edit", args=[self.student.id]),
+            reverse("students:update", args=[self.student.id]),
             {
                 "first_name": "Awa",
                 "last_name": "Diop",

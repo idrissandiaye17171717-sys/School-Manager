@@ -25,8 +25,12 @@ class StudentForm(forms.ModelForm):
         }
 
     def clean_phone(self):
-        phone = self.cleaned_data.get("phone", "")
-        if phone and (not re.fullmatch(r"\d{9}", phone)):
+        phone = self.cleaned_data.get("phone", "").replace(" ", "")
+        if phone and (
+            not phone.isascii()
+            or not phone.isdigit()
+            or len(phone) != 9
+        ):
             raise forms.ValidationError(
                 "Le numéro de téléphone doit contenir exactement 9 chiffres."
             )

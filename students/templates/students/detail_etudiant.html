@@ -62,8 +62,12 @@
     </div>
 
     <div class="profile-actions">
-        <a href="{% url 'students:edit' student.id %}" class="btn-primary">Modifier</a>
+        {% if perms.students.change_student %}
+        <a href="{% url 'students:update' student.id %}" class="btn-primary">Modifier</a>
+        {% endif %}
+        {% if perms.students.delete_student %}
         <a href="{% url 'students:delete' student.id %}" class="btn-danger">Supprimer</a>
+        {% endif %}
     </div>
 
 </section>
