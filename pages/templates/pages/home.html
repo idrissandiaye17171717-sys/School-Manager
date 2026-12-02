@@ -1,0 +1,22 @@
+{% extends 'students/base.html' %}
+
+{% block title %}Accueil | School manager{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <span class="eyebrow">PLATEFORME DE GESTION SCOLAIRE</span>
+    <h1>
+        Bienvenue sur
+        <span class="highlight">School manager</span>
+    </h1>
+    <p>
+        {{ school_name }} compte {{ nb_students }} étudiant{{ nb_students|pluralize }}.
+    </p>
+    <p>
+        dont {{ nb_active }} actif{{ nb_active|pluralize }}.
+    </p>
+    <a href="{% url 'students:list' %}" class="btn-primary">
+        Consulter les étudiants →
+    </a>
+</section>
+{% endblock %}

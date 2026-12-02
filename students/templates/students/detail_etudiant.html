@@ -1,0 +1,66 @@
+{% extends 'students/base.html' %}
+
+{% block title %}Profil de {{ student.first_name }}{% endblock %}
+
+{% block content %}
+
+<a href="{% url 'students:list' %}" class="back-link">
+    ← Retour à la liste
+</a>
+
+<section class="profile-card">
+
+    <div class="profile-header">
+        <div class="profile-avatar">
+            {{ student.first_name|first }}
+        </div>
+
+        <div>
+            <span class="eyebrow">PROFIL ÉTUDIANT</span>
+
+            <h1>
+                {{ student.first_name }}
+                {{ student.last_name }}
+            </h1>
+
+            <span class="badge">Étudiant inscrit</span>
+        </div>
+    </div>
+
+    <div class="profile-details">
+
+        <div class="detail-item">
+            <span>Identifiant</span>
+            <strong>#{{ student.id }}</strong>
+        </div>
+
+        <div class="detail-item">
+            <span>Prénom</span>
+            <strong>{{ student.first_name }}</strong>
+        </div>
+
+        <div class="detail-item">
+            <span>Nom</span>
+            <strong>{{ student.last_name }}</strong>
+        </div>
+
+        <div class="detail-item">
+            <span>Filière</span>
+            <strong>{{ student.classe }}</strong>
+        </div>
+
+        <div class="detail-item">
+            <span>Adresse email</span>
+            <strong>{{ student.email }}</strong>
+        </div>
+
+        <div class="detail-item">
+            <span>Téléphone</span>
+            <strong>{{ student.phone|default:"Non renseigné" }}</strong>
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

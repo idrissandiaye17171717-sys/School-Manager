@@ -1,0 +1,39 @@
+{% extends 'students/base.html' %}
+
+{% block title %}Liste des enseignants{% endblock %}
+
+{% block content %}
+<section class="page-heading">
+    <div>
+        <span class="eyebrow">CORPS ENSEIGNANT</span>
+        <h1>Liste des enseignants</h1>
+    </div>
+</section>
+
+<section class="card">
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Nom</th>
+                    <th>Matière</th>
+                    <th>Email</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for teacher in teachers %}
+                <tr>
+                    <td>{{ teacher.first_name }} {{ teacher.last_name }}</td>
+                    <td>{{ teacher.subject }}</td>
+                    <td>{{ teacher.email }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="3">Aucun enseignant enregistré.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

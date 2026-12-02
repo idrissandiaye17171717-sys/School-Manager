@@ -1,0 +1,58 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Gestion des étudiants{% endblock %}</title>
+
+    <link rel="stylesheet" href="{% static 'students/style.css' %}">
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="container header-content">
+
+            <a href="{% url 'pages:home' %}" class="logo">
+                <span class="logo-icon">S</span>
+                <span>School<span class="highlight"> manager</span></span>
+            </a>
+
+            <nav class="menu">
+                <a href="{% url 'pages:home' %}">Accueil</a>
+
+                <a href="{% url 'students:list' %}">
+                    Étudiants
+                </a>
+
+                <a href="{% url 'pages:about' %}">À propos</a>
+
+                <a href="{% url 'teachers:list' %}">Enseignants</a>
+            </nav>
+
+        </div>
+    </header>
+
+    <main class="container main-content">
+
+        {% block content %}
+        {% endblock %}
+
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>
+                &copy; 2026 School manager —
+                Application de gestion des étudiants.
+            </p>
+        </div>
+    </footer>
+
+</body>
+</html>
